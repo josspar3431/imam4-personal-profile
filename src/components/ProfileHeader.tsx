@@ -1,4 +1,66 @@
-import { GraduationCap, MapPin, Sparkles, CircleDot } from "lucide-react";
+import type { ReactNode } from "react";
+
+interface IconProps {
+  size?: number;
+  "aria-hidden"?: "true" | "false";
+}
+
+function IconBase({
+  size = 14,
+  children,
+  ...props
+}: IconProps & { children: ReactNode }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      {children}
+    </svg>
+  );
+}
+
+function GraduationCap(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="m3 10 9-5 9 5-9 5-9-5Z" />
+      <path d="M7 12v5c2.5 2 7.5 2 10 0v-5" />
+    </IconBase>
+  );
+}
+
+function MapPin(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </IconBase>
+  );
+}
+
+function Sparkles(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="m12 3-1.2 3.8A5 5 0 0 1 7.8 10L4 11l3.8 1.2a5 5 0 0 1 3 3L12 19l1.2-3.8a5 5 0 0 1 3-3L20 11l-3.8-1.2a5 5 0 0 1-3-3L12 3Z" />
+    </IconBase>
+  );
+}
+
+function CircleDot(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+    </IconBase>
+  );
+}
 
 interface StatItem {
   value: string;
